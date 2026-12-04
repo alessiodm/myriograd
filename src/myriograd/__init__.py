@@ -1,2 +1,3 @@
-def main() -> None:
-    print("Hello from myriograd!")
+from myriograd.engine import Tensor
+
+__all__ = ["Tensor"]

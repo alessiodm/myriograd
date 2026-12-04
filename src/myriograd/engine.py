@@ -14,6 +14,10 @@ def unbroadcast(grad, shape):
 
 
 class Tensor:
+    # Make numpy defer to Tensor: `ndarray * Tensor` calls Tensor.__rmul__
+    # instead of numpy building an array of Python objects.
+    __array_ufunc__ = None
+
     def __init__(self, data, _children=(), _op=""):
         self.data = np.array(data, dtype=np.float64)
         self.grad = np.zeros_like(self.data)
